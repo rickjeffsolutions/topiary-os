@@ -1,0 +1,83 @@
+# TopiaryOS — .gitignore
+# last updated: some time in april i think. maybe may.
+# don't touch the hedge_cache section without asking Renata first
+
+# --- build artifacts ---
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.parcel-cache/
+
+# node nonsense
+node_modules/
+.npm/
+*.lock
+!poetry.lock
+
+# --- IDE stuff ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- secrets (please for the love of god) ---
+.env
+.env.*
+!.env.example
+config/secrets.yml
+config/credentials.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+
+# --- TopiaryOS specific ---
+hedge_cache/
+maze_renders/tmp/
+.topiary_lock
+peacock_preview_staging/
+asset_manifests/local_override.json
+
+# pruning engine temp outputs — CR-2291 still open btw
+pruning_engine/scratch/
+pruning_engine/.run_state
+
+# 이거 절대 지우지 마 — это возвращается каждый раз
+tmp/cursed_hedge_delta.tmp
+*.cursed.tmp
+# seriously. SERIOUSLY. it came back three times in march
+# Benedikt thought it was a git hook. it was not a git hook.
+# TODO: figure out what is actually generating this (#441)
+
+# --- test artifacts ---
+coverage/
+.pytest_cache/
+test_output/
+*.snap.bak
+
+# maze solver benchmarks (너무 커 — don't commit these)
+benchmarks/results/
+benchmarks/profiles/
+
+# --- local dev overrides ---
+docker-compose.override.yml
+*.local.conf
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.backup
+
+# почему это здесь? не помню. оставлю на всякий случай
+*.hedgemeta.bak
